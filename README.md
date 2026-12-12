@@ -20,7 +20,7 @@ Windows · macOS (beta) &nbsp;|&nbsp; [Features](#features) · [Download](#downl
 
 <br>
 
-<img src=".github/assets/tour.gif" alt="Voki in three apps. In a chat, an email and an AI assistant, Voki&#39;s recording pill listens while someone speaks, then the sentence appears in the app&#39;s text field and the pill shows Pasted: Running late, start without me. Thanks, I&#39;ll review it tonight. Plan a weekend in Lisbon. Ends on Voki: Type with your voice." width="100%">
+<img src=".github/assets/tour.gif" alt="Voki in three apps. In a code editor&#39;s AI chat panel, a chat and an email, Voki&#39;s recording pill listens while someone speaks, then the sentence appears in the app&#39;s text field and the pill shows Pasted: Why does this return NaN when the list is empty? Running late, start without me. Thanks, I&#39;ll review it tonight. Ends on Voki: Type with your voice." width="100%">
 
 </div>
 
