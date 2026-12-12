@@ -20,7 +20,7 @@ Windows · macOS (beta) &nbsp;|&nbsp; [Features](#features) · [Download](#downl
 
 <br>
 
-<img src=".github/assets/tour.gif" alt="A Windows desktop with chat, mail, an assistant and notes open. The camera pushes in on the chat box while F2 is held and Voki's recording pill listens; the spoken message is pasted and sent. It pans to mail and to the assistant, where a reply and a prompt are dictated the same way. Then Wi-Fi is switched off in Quick Settings and a note is still dictated: no internet, still works. Ends on Voki: Type with your voice. Free, no account, runs on your computer so your audio never leaves it." width="100%">
+<img src=".github/assets/tour.gif" alt="Voki in three apps. In a chat, an email and an AI assistant, Voki&#39;s recording pill listens while someone speaks, then the sentence appears in the app&#39;s text field and the pill shows Pasted: Running late, start without me. Thanks, I&#39;ll review it tonight. Plan a weekend in Lisbon. Ends on Voki: Type with your voice." width="100%">
 
 </div>
 
