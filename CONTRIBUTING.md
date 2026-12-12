@@ -10,7 +10,7 @@ into the issue with the steps that lead to the problem.
 
 ## Building
 
-The prerequisites and commands are in the [README](README.md#prerequisites). In short: Rust, Node,
+The prerequisites and commands are in [BUILD.md](BUILD.md). In short: Rust, Node,
 LLVM/clang and CMake for whisper.cpp, and on Windows the Vulkan SDK. Then:
 
 ```bash
