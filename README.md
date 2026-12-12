@@ -10,12 +10,12 @@
 Hold a key, say it, and the text lands wherever you were typing.<br>
 Free speech-to-text that runs on your own computer.
 
-<a href="https://github.com/peota/voki-releases/releases/latest"><img src="https://img.shields.io/badge/Download_Voki-6e86ff?style=for-the-badge&logo=github&logoColor=white" alt="Download Voki" height="36"></a>
+<a href="https://github.com/peota/voki/releases/latest"><img src="https://img.shields.io/badge/Download_Voki-6e86ff?style=for-the-badge&logo=github&logoColor=white" alt="Download Voki" height="36"></a>
 
 Windows · macOS (beta) &nbsp;|&nbsp; [Features](#features) · [Themes](#six-themes-for-the-overlay) · [Download](#download) · [Getting started](#getting-started) · [Privacy](#privacy) · [FAQ](#faq) · [Build from source](#build-from-source)
 
-[![Latest release](https://img.shields.io/github/v/release/peota/voki-releases?label=release&color=6e86ff)](https://github.com/peota/voki-releases/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/peota/voki-releases/total?color=6e86ff)](https://github.com/peota/voki-releases/releases)
+[![Latest release](https://img.shields.io/github/v/release/peota/voki?label=release&color=6e86ff)](https://github.com/peota/voki/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/peota/voki/total?color=6e86ff)](https://github.com/peota/voki/releases)
 [![Built with Tauri](https://img.shields.io/badge/built_with-Tauri_2-24c8db)](https://tauri.app)
 
 <br>
@@ -81,7 +81,7 @@ Every theme follows your voice as you talk. Equalizer is a live spectrum, Live W
 
 ## Download
 
-Get the latest version from the [releases page](https://github.com/peota/voki-releases/releases/latest).
+Get the latest version from the [releases page](https://github.com/peota/voki/releases/latest).
 
 | Platform              | File                         |
 | --------------------- | ---------------------------- |

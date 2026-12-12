@@ -279,30 +279,7 @@ gh release create "$TAG" \
   "$NSIS_SIG" \
   "$BUNDLE_DIR/latest.json"
 
-ok "GitHub release created (source repo)!"
-
-# ─── Publish to public releases repo ────────────────────────────────────────
-PUBLIC_REPO="peota/voki-releases"
-info "Publishing to public repo (${PUBLIC_REPO})..."
-
-# Generate latest.json with public repo download URLs
-PUBLIC_LATEST_DIR=$(mktemp -d)
-write_latest_json "$PUBLIC_REPO" "$PUBLIC_LATEST_DIR/latest.json"
-
-# Delete existing release on public repo if re-releasing
-gh release delete "$TAG" --repo "$PUBLIC_REPO" --yes --cleanup-tag 2>/dev/null || true
-
-gh release create "$TAG" \
-  --repo "$PUBLIC_REPO" \
-  --title "v${NEW_VERSION}" \
-  --notes "$RELEASE_NOTES" \
-  "$NSIS_INSTALLER" \
-  "$NSIS_SIG" \
-  "$PUBLIC_LATEST_DIR/latest.json"
-
-rm -rf "$PUBLIC_LATEST_DIR"
-
-ok "GitHub release created (public)!"
+ok "GitHub release created!"
 
 # ─── Trigger macOS CI build ──────────────────────────────────────────────────
 info "Triggering macOS CI build..."
@@ -314,6 +291,5 @@ ok "macOS build triggered (check Actions tab for progress)"
 
 echo ""
 echo -e "${GREEN}${BOLD}Release v${NEW_VERSION} published successfully!${NC}"
-echo -e "  Private: https://github.com/${OWNER_REPO}/releases/tag/${TAG}"
-echo -e "  Public:  https://github.com/${PUBLIC_REPO}/releases/tag/${TAG}"
+echo -e "  Release: https://github.com/${OWNER_REPO}/releases/tag/${TAG}"
 echo -e "  macOS:   Building in CI — artifacts will be added automatically"

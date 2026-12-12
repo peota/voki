@@ -12,8 +12,8 @@ import { Toggle } from "./PreferencesForm";
 import { PrivacySummary } from "./PrivacySummary";
 import { checkName } from "../tour/TestDictation";
 
-export const RELEASES_URL = "https://github.com/peota/voki-releases/releases";
-const ISSUES_URL = "https://github.com/peota/voki-releases/issues/new";
+export const RELEASES_URL = "https://github.com/peota/voki/releases";
+const ISSUES_URL = "https://github.com/peota/voki/issues/new";
 const IS_MAC = typeof navigator !== "undefined" && /Mac/i.test(navigator.userAgent);
 
 const FOCUS_RING = "outline-none focus-visible:ring-2 focus-visible:ring-accent-light/70";

@@ -5,13 +5,13 @@
 #   scripts/winget-manifest.sh 1.1.0 [out-dir]
 #
 # Downloads the public installer to hash it. out-dir defaults to
-# ../voki-releases/winget; the files land in manifests/p/Peota/Voki/<version>/.
+# ./winget (ignored by git); the files land in manifests/p/Peota/Voki/<version>/.
 set -euo pipefail
 
 VERSION="${1:?usage: scripts/winget-manifest.sh <version> [out-dir]}"
-OUT_ROOT="${2:-$(cd "$(dirname "$0")/.." && pwd)/../voki-releases/winget}"
+OUT_ROOT="${2:-$(cd "$(dirname "$0")/.." && pwd)/winget}"
 ID="Peota.Voki"
-REPO="peota/voki-releases"
+REPO="peota/voki"
 INSTALLER="Voki_${VERSION}_x64-setup.exe"
 URL="https://github.com/${REPO}/releases/download/v${VERSION}/${INSTALLER}"
 DIR="${OUT_ROOT}/manifests/p/Peota/Voki/${VERSION}"

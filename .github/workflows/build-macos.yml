@@ -111,22 +111,11 @@ jobs:
 
           echo "sig_content=$(cat "$SIG")" >> "$GITHUB_OUTPUT"
 
-      - name: Upload artifacts to source repo release
+      - name: Upload artifacts to the release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           gh release upload "${{ inputs.tag }}" \
-            "${{ steps.artifacts.outputs.dmg }}" \
-            "${{ steps.artifacts.outputs.tarball }}" \
-            "${{ steps.artifacts.outputs.sig }}" \
-            --clobber
-
-      - name: Upload artifacts to public releases repo
-        env:
-          GH_TOKEN: ${{ secrets.PUBLIC_REPO_TOKEN }}
-        run: |
-          gh release upload "${{ inputs.tag }}" \
-            --repo peota/voki-releases \
             "${{ steps.artifacts.outputs.dmg }}" \
             "${{ steps.artifacts.outputs.tarball }}" \
             "${{ steps.artifacts.outputs.sig }}" \
@@ -139,7 +128,7 @@ jobs:
           cat > "/tmp/build-meta/${PLATFORM_KEY}.json" <<EOF
           {
             "signature": "${{ steps.artifacts.outputs.sig_content }}",
-            "url": "https://github.com/peota/voki-releases/releases/download/${{ inputs.tag }}/${{ steps.artifacts.outputs.tarball_name }}"
+            "url": "https://github.com/${{ github.repository }}/releases/download/${{ inputs.tag }}/${{ steps.artifacts.outputs.tarball_name }}"
           }
           EOF
 
@@ -160,12 +149,12 @@ jobs:
           merge-multiple: true
           path: build-meta
 
-      - name: Download existing latest.json from public repo
+      - name: Download the release's latest.json
         env:
-          GH_TOKEN: ${{ secrets.PUBLIC_REPO_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           gh release download "${{ inputs.tag }}" \
-            --repo peota/voki-releases \
+            --repo ${{ github.repository }} \
             --pattern "latest.json" \
             --dir . \
             --clobber || echo '{}' > latest.json
@@ -190,20 +179,11 @@ jobs:
           print(json.dumps(manifest, indent=2))
           "
 
-      - name: Upload updated latest.json to source repo
+      - name: Upload the updated latest.json
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           gh release upload "${{ inputs.tag }}" \
             --repo ${{ github.repository }} \
-            latest.json \
-            --clobber
-
-      - name: Upload updated latest.json to public repo
-        env:
-          GH_TOKEN: ${{ secrets.PUBLIC_REPO_TOKEN }}
-        run: |
-          gh release upload "${{ inputs.tag }}" \
-            --repo peota/voki-releases \
             latest.json \
             --clobber

@@ -5,11 +5,11 @@ now, macOS is beta. The source is open under GPL-3.0 (`LICENSE`, shown by the in
 
 ## Channels
 
-- **GitHub releases** on `peota/voki-releases` (public). `scripts/release.sh` publishes the
+- **GitHub releases** on `peota/voki`. `scripts/release.sh` publishes the
   Windows installer and `latest.json`; `build-macos.yml` adds the `.dmg`s. The app's updater and
   version gate read `latest.json` there.
 - **winget** (Windows Package Manager). After a release:
-  1. `scripts/winget-manifest.sh X.Y.Z` writes `../voki-releases/winget/manifests/p/Peota/Voki/X.Y.Z/`
+  1. `scripts/winget-manifest.sh X.Y.Z` writes `winget/manifests/p/Peota/Voki/X.Y.Z/`
      (it downloads the public installer to hash it).
   2. `winget validate --manifest <that folder>` must say "Manifest validation succeeded".
   3. Optional: `winget install --manifest <that folder>` on a test machine.
@@ -42,5 +42,6 @@ copies can't update; keep a backup.
 
 ## Public docs
 
-`peota/voki-releases` holds what users read: `README.md` and `PRIVACY.md`. Update them when a
-release changes what Voki does or what leaves the computer. The license is `LICENSE` in this repo.
+`README.md` and `PRIVACY.md` here are what users read. Update them when a release changes what
+Voki does or what leaves the computer. `peota/voki` was `peota/voki-releases`: GitHub redirects
+the old name (installs before 1.1.1 check for updates there), so never reuse that name.

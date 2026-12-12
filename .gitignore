@@ -41,3 +41,6 @@ refrences/
 research_notes/
 reports/
 .env
+
+# winget manifests written by scripts/winget-manifest.sh
+winget/

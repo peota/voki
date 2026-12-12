@@ -90,7 +90,7 @@
     "updater": {
       "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IENFMEFCMTdGOTlEQTE0OUMKUldTY0ZOcVpmN0VLemp6bW8xYi9DTFZ0ODJIMVZaTDhzMXVrV0pqQ3hsejJUeCs3Z2hPYnh2enUK",
       "endpoints": [
-        "https://github.com/peota/voki-releases/releases/latest/download/latest.json"
+        "https://github.com/peota/voki/releases/latest/download/latest.json"
       ],
       "windows": {
         "installMode": "passive"
