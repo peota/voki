@@ -1,0 +1,21 @@
+[build]
+# Short target dir: with the Vulkan backend, whisper.cpp builds a nested CMake
+# project (vulkan-shaders-gen) whose MSBuild paths add ~236 chars below the
+# target dir. src-tauri/target pushes that past Windows' 260-char MAX_PATH
+# (MSBuild FileTracker error FTK1011). Relative to src-tauri -> <repo>/.t
+target-dir = "../.t"
+
+[env]
+# whisper.cpp optimization flags.
+#
+# The `cmake` crate (used by whisper-rs-sys) replaces CMake's default per-config
+# flags with the flags from `cc`, which on MSVC contain no optimization level at
+# all. whisper.cpp was therefore compiled unoptimized (~7x slower inference).
+# whisper-rs-sys forwards any CMAKE_* env var to CMake, so set them explicitly.
+# Plain -O2 -DNDEBUG is accepted by both MSVC and clang; per-target arch flags
+# live in CMAKE_<LANG>_FLAGS, which this does not touch.
+# Dev builds (debug_assertions) use RelWithDebInfo.
+CMAKE_C_FLAGS_RELEASE = "-O2 -DNDEBUG"
+CMAKE_CXX_FLAGS_RELEASE = "-O2 -DNDEBUG"
+CMAKE_C_FLAGS_RELWITHDEBINFO = "-O2 -DNDEBUG"
+CMAKE_CXX_FLAGS_RELWITHDEBINFO = "-O2 -DNDEBUG"

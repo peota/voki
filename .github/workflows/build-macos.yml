@@ -1,0 +1,209 @@
+name: Build macOS
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version number (e.g. 0.13.0)"
+        required: true
+      tag:
+        description: "Git tag (e.g. v0.13.0)"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      matrix:
+        include:
+          - target: aarch64-apple-darwin
+            runner: macos-latest
+          - target: x86_64-apple-darwin
+            runner: macos-latest
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag }}
+
+      - name: Install Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+
+      - name: Install macOS build deps
+        run: brew install cmake llvm
+
+      - name: Install npm dependencies
+        run: npm ci
+
+      - name: Disable i8mm in GGML sources (aarch64)
+        if: matrix.target == 'aarch64-apple-darwin'
+        run: |
+          cargo fetch --manifest-path src-tauri/Cargo.toml
+          WHISPER_DIR=$(find ~/.cargo/registry/src -type d -name "whisper-rs-sys-*" | head -1)
+          echo "Patching GGML sources in $WHISPER_DIR"
+          # Apple Clang defines __ARM_FEATURE_MATMUL_INT8 by default for arm64,
+          # but the i8mm intrinsics fail to compile. Undefine the macro to skip
+          # the i8mm code paths. Files moved in whisper.cpp 1.8
+          # (ggml-cpu-quants.c -> ggml-cpu/arch/arm/{quants.c,repack.cpp}).
+          PATCHED=0
+          for f in $(find "$WHISPER_DIR" \( -name "ggml-cpu-quants.c" -o -path "*ggml-cpu/arch/arm/quants.c" -o -path "*ggml-cpu/arch/arm/repack.cpp" \)); do
+            sed -i '' '1s/^/#undef __ARM_FEATURE_MATMUL_INT8\n/' "$f"
+            echo "Patched: $f"
+            PATCHED=$((PATCHED + 1))
+          done
+          if [ "$PATCHED" -eq 0 ]; then
+            echo "::error::No GGML ARM sources found to patch; whisper.cpp layout changed again"
+            exit 1
+          fi
+          # Clear per-file checksums so cargo accepts the modified source
+          CHECKSUM=$(find ~/.cargo/registry -name ".cargo-checksum.json" -path "*whisper-rs-sys*" 2>/dev/null | head -1)
+          if [ -n "$CHECKSUM" ]; then
+            python3 -c "
+          import json, pathlib
+          p = pathlib.Path('$CHECKSUM')
+          d = json.loads(p.read_text())
+          d['files'] = {}
+          p.write_text(json.dumps(d))
+          "
+            echo "Cleared checksums: $CHECKSUM"
+          else
+            echo "No checksum file found (cargo may skip verification)"
+          fi
+
+      - name: Build Tauri app
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+        run: npm run tauri build -- --target ${{ matrix.target }}
+
+      - name: Locate artifacts
+        id: artifacts
+        run: |
+          BUNDLE_DIR=".t/${{ matrix.target }}/release/bundle"
+
+          DMG=$(find "$BUNDLE_DIR/dmg" -name "*.dmg" | head -1)
+          echo "dmg=$DMG" >> "$GITHUB_OUTPUT"
+          echo "dmg_name=$(basename "$DMG")" >> "$GITHUB_OUTPUT"
+
+          # Tauri names the updater tarball Voki.app.tar.gz for every architecture; give each
+          # its own name, or the two jobs overwrite each other's upload (and latest.json would
+          # point both platforms at one file)
+          BUILT=$(find "$BUNDLE_DIR/macos" -name "*.tar.gz" -not -name "*.sig" | head -1)
+          ARCH="${{ matrix.target == 'aarch64-apple-darwin' && 'aarch64' || 'x64' }}"
+          TARBALL="$BUNDLE_DIR/macos/Voki_${{ inputs.version }}_${ARCH}.app.tar.gz"
+          cp "$BUILT" "$TARBALL"
+          cp "$BUILT.sig" "$TARBALL.sig"
+          echo "tarball=$TARBALL" >> "$GITHUB_OUTPUT"
+          echo "tarball_name=$(basename "$TARBALL")" >> "$GITHUB_OUTPUT"
+
+          SIG="${TARBALL}.sig"
+          echo "sig=$SIG" >> "$GITHUB_OUTPUT"
+          echo "sig_name=$(basename "$SIG")" >> "$GITHUB_OUTPUT"
+
+          echo "sig_content=$(cat "$SIG")" >> "$GITHUB_OUTPUT"
+
+      - name: Upload artifacts to source repo release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release upload "${{ inputs.tag }}" \
+            "${{ steps.artifacts.outputs.dmg }}" \
+            "${{ steps.artifacts.outputs.tarball }}" \
+            "${{ steps.artifacts.outputs.sig }}" \
+            --clobber
+
+      - name: Upload artifacts to public releases repo
+        env:
+          GH_TOKEN: ${{ secrets.PUBLIC_REPO_TOKEN }}
+        run: |
+          gh release upload "${{ inputs.tag }}" \
+            --repo peota/voki-releases \
+            "${{ steps.artifacts.outputs.dmg }}" \
+            "${{ steps.artifacts.outputs.tarball }}" \
+            "${{ steps.artifacts.outputs.sig }}" \
+            --clobber
+
+      - name: Save artifact metadata
+        run: |
+          mkdir -p /tmp/build-meta
+          PLATFORM_KEY="${{ matrix.target == 'aarch64-apple-darwin' && 'darwin-aarch64' || 'darwin-x86_64' }}"
+          cat > "/tmp/build-meta/${PLATFORM_KEY}.json" <<EOF
+          {
+            "signature": "${{ steps.artifacts.outputs.sig_content }}",
+            "url": "https://github.com/peota/voki-releases/releases/download/${{ inputs.tag }}/${{ steps.artifacts.outputs.tarball_name }}"
+          }
+          EOF
+
+      - name: Upload build metadata
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-meta-${{ matrix.target }}
+          path: /tmp/build-meta/
+
+  update-manifest:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download all build metadata
+        uses: actions/download-artifact@v4
+        with:
+          pattern: build-meta-*
+          merge-multiple: true
+          path: build-meta
+
+      - name: Download existing latest.json from public repo
+        env:
+          GH_TOKEN: ${{ secrets.PUBLIC_REPO_TOKEN }}
+        run: |
+          gh release download "${{ inputs.tag }}" \
+            --repo peota/voki-releases \
+            --pattern "latest.json" \
+            --dir . \
+            --clobber || echo '{}' > latest.json
+
+      - name: Merge macOS platforms into latest.json
+        run: |
+          python3 -c "
+          import json, glob, pathlib
+
+          manifest = json.loads(pathlib.Path('latest.json').read_text())
+
+          if 'platforms' not in manifest:
+              manifest['platforms'] = {}
+
+          for f in glob.glob('build-meta/*.json'):
+              platform = pathlib.Path(f).stem
+              data = json.loads(pathlib.Path(f).read_text())
+              manifest['platforms'][platform] = data
+
+          pathlib.Path('latest.json').write_text(json.dumps(manifest, indent=2))
+          print('Updated latest.json:')
+          print(json.dumps(manifest, indent=2))
+          "
+
+      - name: Upload updated latest.json to source repo
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release upload "${{ inputs.tag }}" \
+            --repo ${{ github.repository }} \
+            latest.json \
+            --clobber
+
+      - name: Upload updated latest.json to public repo
+        env:
+          GH_TOKEN: ${{ secrets.PUBLIC_REPO_TOKEN }}
+        run: |
+          gh release upload "${{ inputs.tag }}" \
+            --repo peota/voki-releases \
+            latest.json \
+            --clobber

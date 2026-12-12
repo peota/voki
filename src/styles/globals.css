@@ -1,0 +1,438 @@
+@import "tailwindcss";
+
+/* Poppins 500 (latin), bundled so the app never loads fonts from the web. OFL: src/assets/fonts/Poppins-OFL.txt */
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../assets/fonts/poppins-500-latin.woff2") format("woff2");
+}
+
+@theme {
+  --color-dark-base: #0c0c0e;
+  --color-dark-sidebar: #161618;
+  --color-dark-card: #1a1a2e;
+  --color-dark-surface: #111113;
+  --color-dark-elevated: #16161a;
+  --color-dark-border: rgba(255, 255, 255, 0.08);
+  --color-accent: #6e86ff;
+  --color-accent-light: #c3ceff;
+  --color-accent-alt: #ffd6a0;
+  --color-accent-glow: rgba(110, 134, 255, 0.25);
+  --color-accent-teal: #10b981;
+  --color-accent-red: #ef4444;
+  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+/* No lone last word in descriptions and help text */
+p {
+  text-wrap: pretty;
+}
+
+/* Colors (Settings → Appearance → Color); keep in sync with COLORS in src/lib/colors.ts */
+[data-theme="ember"] {
+  --color-accent: #ff4a2b;
+  --color-accent-light: #ff9d6b;
+  --color-accent-alt: #ffd23f;
+  --color-accent-glow: rgba(255, 74, 43, 0.25);
+}
+
+[data-theme="kitsune"] {
+  --color-accent: #ff7629;
+  --color-accent-light: #ffb27a;
+  --color-accent-alt: #ff3f6c;
+  --color-accent-glow: rgba(255, 118, 41, 0.25);
+}
+
+[data-theme="royalgold"] {
+  --color-accent: #d4a017;
+  --color-accent-light: #ffd970;
+  --color-accent-alt: #a67cff;
+  --color-accent-glow: rgba(212, 160, 23, 0.25);
+}
+
+[data-theme="jade"] {
+  --color-accent: #00a676;
+  --color-accent-light: #5fe0b0;
+  --color-accent-alt: #f6c453;
+  --color-accent-glow: rgba(0, 166, 118, 0.25);
+}
+
+[data-theme="lunar"] {
+  --color-accent: #6e86ff;
+  --color-accent-light: #c3ceff;
+  --color-accent-alt: #ffd6a0;
+  --color-accent-glow: rgba(110, 134, 255, 0.25);
+}
+
+[data-theme="vaporwave"] {
+  --color-accent: #9d4edd;
+  --color-accent-light: #d4a5ff;
+  --color-accent-alt: #5effc3;
+  --color-accent-glow: rgba(157, 78, 221, 0.25);
+}
+
+[data-theme="sakura"] {
+  --color-accent: #f0588a;
+  --color-accent-light: #ffb0c8;
+  --color-accent-alt: #ffc86b;
+  --color-accent-glow: rgba(240, 88, 138, 0.25);
+}
+
+/* Base styles */
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Main window (settings) */
+body.settings-window {
+  background-color: var(--color-dark-base);
+  color: white;
+  caret-color: var(--color-accent-light);
+}
+
+body.settings-window ::selection {
+  background: color-mix(in srgb, var(--color-accent) 45%, transparent);
+  color: white;
+}
+
+/* Overlay window - fully transparent */
+body.overlay-window,
+body.overlay-window html,
+body.overlay-window #root {
+  background: transparent !important;
+  overflow: hidden;
+}
+
+/* Glass effects */
+.glass {
+  background: rgba(20, 20, 32, 0.92);
+  backdrop-filter: blur(24px) saturate(1.4);
+  -webkit-backdrop-filter: blur(24px) saturate(1.4);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.4),
+    0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+}
+
+.glass-card {
+  background: rgba(22, 22, 31, 0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+}
+
+
+/* Gradient orb for mic indicator */
+.gradient-orb {
+  background: conic-gradient(
+    from 0deg,
+    var(--color-accent),
+    #3b82f6,
+    #06b6d4,
+    #f97316,
+    #ef4444,
+    var(--color-accent)
+  );
+  background-size: 100% 100%;
+}
+
+.gradient-orb-animate {
+  animation: orb-rotate 3s linear infinite;
+}
+
+/* Keyframes */
+@keyframes orb-rotate {
+  from { filter: hue-rotate(0deg); }
+  to { filter: hue-rotate(360deg); }
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(1); opacity: 0.5; }
+  50% { transform: scale(1.4); opacity: 0.15; }
+  100% { transform: scale(1); opacity: 0.5; }
+}
+
+@keyframes pulse-ring-outer {
+  0% { transform: scale(1); opacity: 0.25; }
+  50% { transform: scale(1.7); opacity: 0; }
+  100% { transform: scale(1); opacity: 0.25; }
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes fade-out-down {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+  }
+}
+
+@keyframes rec-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+@keyframes processing-breathe {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 0.8; }
+}
+
+.animate-processing {
+  animation: processing-breathe 1.4s ease-in-out 0.3s infinite;
+}
+
+@keyframes checkmark-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-fade-out-down {
+  animation: fade-out-down 0.25s cubic-bezier(0.4, 0, 1, 1) forwards;
+}
+
+.animate-pulse-ring {
+  animation: pulse-ring 2s ease-in-out infinite;
+}
+
+.animate-pulse-ring-outer {
+  animation: pulse-ring-outer 2s ease-in-out infinite 0.3s;
+}
+
+.animate-rec-blink {
+  animation: rec-blink 1.5s ease-in-out infinite;
+}
+
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+/* Theme picker: each card's mini pill "talks" on hover, focus, and right after choosing */
+@keyframes eq-talk {
+  0%, 100% { transform: scaleY(0.35); }
+  50% { transform: scaleY(1); }
+}
+.theme-card .eq-bar {
+  transform-origin: center;
+  animation: eq-talk 0.8s ease-in-out infinite;
+  animation-play-state: paused;
+}
+.theme-card:hover .eq-bar,
+.theme-card:focus-visible .eq-bar,
+.theme-card[data-speaking="true"] .eq-bar {
+  animation-play-state: running;
+}
+
+/* Color picker (Appearance → Color): a spectrum of glossy slats; the chosen one
+   widens and names itself, and a sheen sweeps across it when picked. */
+.color-chip {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  cursor: pointer;
+  /* two-tone: the main color running into the palette's second hue */
+  background: linear-gradient(135deg, var(--chip-light) 0%, var(--chip-accent) 58%, var(--chip-alt) 115%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), inset 0 -10px 18px rgba(0, 0, 0, 0.18);
+  opacity: 0.74;
+  filter: saturate(0.9);
+  transition: flex-grow 380ms cubic-bezier(0.2, 0.8, 0.2, 1), opacity 200ms ease-out, filter 200ms ease-out, box-shadow 250ms ease-out;
+  outline: none;
+}
+.color-chip:hover {
+  flex-grow: 1.35;
+  opacity: 0.92;
+  filter: none;
+}
+.color-chip[aria-checked="true"] {
+  flex-grow: 3.6;
+  opacity: 1;
+  filter: none;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    inset 0 -10px 18px rgba(0, 0, 0, 0.12),
+    0 0 0 1px rgba(255, 255, 255, 0.14),
+    0 6px 18px rgba(0, 0, 0, 0.45);
+}
+.color-chip:focus-visible {
+  outline: 2px solid var(--chip-light);
+  outline-offset: 2px;
+}
+.color-chip-name {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #0b0b0e;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateX(-4px);
+  transition: opacity 180ms ease-out, transform 180ms ease-out;
+}
+.color-chip[aria-checked="true"] .color-chip-name {
+  opacity: 1;
+  transform: none;
+  transition-delay: 160ms;
+}
+.color-chip::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, 0.55) 50%, transparent 70%);
+  transform: translateX(-120%);
+  pointer-events: none;
+}
+.color-chip[aria-checked="true"]::after {
+  animation: chip-sheen 0.9s 0.15s ease-out;
+}
+@keyframes chip-sheen {
+  to { transform: translateX(120%); }
+}
+
+/* Test dictation: the listening bars, and results that settle in */
+@keyframes try-level {
+  from { transform: scaleY(0.22); }
+  to { transform: scaleY(1); }
+}
+.try-level i {
+  width: 3px;
+  height: 16px;
+  border-radius: 2px;
+  background: var(--color-accent-light);
+  transform-origin: bottom;
+  animation: try-level 0.8s ease-in-out infinite alternate;
+}
+.try-level i:nth-child(2n) { animation-delay: -0.3s; }
+.try-level i:nth-child(3n) { animation-delay: -0.55s; }
+@keyframes try-settle {
+  from { opacity: 0; transform: translateY(4px); }
+}
+.try-settle { animation: try-settle 0.32s cubic-bezier(0.16, 1, 0.3, 1); }
+
+/* Tour: cards cross-fade (the leaving one sits under the new one) */
+@keyframes tour-in { from { opacity: 0; } }
+@keyframes tour-out { to { opacity: 0; } }
+.tour-in { animation: tour-in 150ms ease-out; }
+.tour-out { animation: tour-out 150ms ease-out forwards; }
+
+/* Reduced motion: overlay fades without moving; nothing loops */
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-in-up { animation: fade-in 0.2s ease-out forwards; }
+  .animate-fade-out-down { animation: fade-out 0.2s ease-in forwards; }
+  .animate-processing { animation: none; opacity: 0.5; }
+  .theme-card .eq-bar { animation: none; }
+  .color-chip, .color-chip-name { transition: none; }
+  .color-chip[aria-checked="true"]::after { animation: none; }
+  .animate-pulse-ring,
+  .animate-pulse-ring-outer,
+  .animate-rec-blink,
+  .gradient-orb-animate { animation: none; }
+  .try-level i { animation: none; transform: scaleY(0.5); }
+  .try-settle { animation: fade-in 0.15s ease-out; }
+  .tour-in, .tour-out { animation: none; }
+}
+
+/* Custom select styling */
+select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23666' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 32px;
+}
+
+select option {
+  background: #16161f;
+  color: white;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Toggle switch fix for Tailwind v4 */
+.toggle-track {
+  width: 40px;
+  height: 22px;
+  border-radius: 11px;
+  position: relative;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.toggle-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: white;
+  position: absolute;
+  top: 3px;
+  left: 0;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.toggle-track[aria-checked="true"] .toggle-thumb {
+  transform: translateX(20px);
+}
+
+.toggle-track[aria-checked="false"] .toggle-thumb {
+  transform: translateX(3px);
+}
+
+/* Download bar with an unknown size (About → updates) */
+@keyframes indeterminate {
+  0% { left: -33%; }
+  100% { left: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  [class*="animate-[indeterminate"] { animation-duration: 4s; }
+}
