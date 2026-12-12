@@ -20,5 +20,5 @@ Speech models are checked against pinned SHA-256 fingerprints before use (`Model
 
 On-device transcription sends nothing. Audio or text goes to a cloud service only when the user sets
 one up (Deepgram, or an AI service), and requests to apps on the same computer (Ollama, LM Studio)
-never use a proxy. Details: [PRIVACY.md](https://github.com/peota/voki-releases/blob/main/PRIVACY.md),
+never use a proxy. Details: [PRIVACY.md](PRIVACY.md),
 and in the app under Settings → About → What leaves your computer.

@@ -1,227 +1,190 @@
-# Voki
+<div align="center">
 
-Push-to-talk speech-to-text for Windows (macOS in beta). Press a hotkey, speak, and your words are transcribed and pasted into any app.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/voki-lockup-light.svg">
+  <img src=".github/assets/voki-lockup-dark.svg" alt="Voki" width="300">
+</picture>
 
-**Download:** [latest release](https://github.com/peota/voki-releases/releases/latest) · [user guide and privacy](https://github.com/peota/voki-releases) · [report a problem](https://github.com/peota/voki/issues)
+**Type with your voice.**
 
-This repository is Voki's source code. To build it yourself, see [Prerequisites](#prerequisites); to help, see [CONTRIBUTING.md](CONTRIBUTING.md).
+Hold a key, say it, and the text lands wherever you were typing.<br>
+Free speech-to-text that runs on your own computer.
+
+<a href="https://github.com/peota/voki-releases/releases/latest"><img src="https://img.shields.io/badge/Download_Voki-6e86ff?style=for-the-badge&logo=github&logoColor=white" alt="Download Voki" height="36"></a>
+
+Windows · macOS (beta) &nbsp;|&nbsp; [Features](#features) · [Themes](#six-themes-for-the-overlay) · [Download](#download) · [Getting started](#getting-started) · [Privacy](#privacy) · [FAQ](#faq) · [Build from source](#build-from-source)
+
+[![Latest release](https://img.shields.io/github/v/release/peota/voki-releases?label=release&color=6e86ff)](https://github.com/peota/voki-releases/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/peota/voki-releases/total?color=6e86ff)](https://github.com/peota/voki-releases/releases)
+[![Built with Tauri](https://img.shields.io/badge/built_with-Tauri_2-24c8db)](https://tauri.app)
+
+<br>
+
+<img src=".github/assets/tour.gif" alt="A Windows desktop with chat, mail, an assistant and notes open. The camera pushes in on the chat box while F2 is held and Voki's recording pill listens; the spoken message is pasted and sent. It pans to mail and to the assistant, where a reply and a prompt are dictated the same way. Then Wi-Fi is switched off in Quick Settings and a note is still dictated: no internet, still works. Ends on Voki: Type with your voice. Free, no account, runs on your computer so your audio never leaves it." width="100%">
+
+</div>
+
+---
+
+You know what you want to say long before your fingers catch up. Hold your hotkey, talk, and let go. Voki turns your speech into text on your own GPU, copies it, and pastes it into the app you were in: an email, a chat, a document, or a prompt for your AI assistant.
+
+There's no account and no subscription. Your voice stays on your computer unless you choose the cloud engine.
 
 ## Features
 
-- **Global hotkey** with hold-to-talk or toggle modes
-- **Cloud STT** via Deepgram Nova-3 (real-time streaming)
-- **Local STT** via Whisper.cpp (offline, no API key needed)
-- **Always-on-top overlay** showing recording status; it never takes keyboard focus
-- **Escape cancels** a dictation while recording or transcribing; nothing is pasted
-- **Auto-paste** into the focused application, then your clipboard is put back
-  (Windows restores it once the paste is detected; anything you copy meanwhile is kept)
-- **Microphone choice** by device, for both engines; a missing or ambiguous device
-  falls back to the system default and the overlay says so
-- **Pre-capture** (optional, both engines) keeps the mic open to catch the first word
-- **History** of recent dictations: copy, delete, or retry with another Whisper model or language
-  (the audio of the last 5 local dictations stays in memory, never on disk). Kept 7 days by
-  default; "Never" keeps nothing on disk
-- **Paste last dictation** from an optional hotkey; the tray can copy it
-- **AI cleanup** (optional): Literal (no AI), Light (punctuation, capitals, filler words and false
-  starts, same words) or Rewrite (clearer phrasing in a writing style), always in the language you
-  spoke. One OpenAI-compatible provider does cleanup and translation in a single request: OpenAI, or
-  a local server (Ollama, LM Studio, llama.cpp) so the text never leaves the computer. A reply that
-  changes the language, answers instead of editing, or adds or drops a lot is discarded and the
-  dictation is pasted as spoken, with a notice. The original is always kept: History shows both,
-  and an optional hotkey (and the tray) pastes or copies the original
-- **Personal vocabulary**: names and jargon hinted to Whisper (prompt) and Deepgram (keyterms)
-- **Replacement rules**: "btw" → "by the way", whole words, any language, before translation
-- **Change selected text by voice** (optional hotkey): select text anywhere, hold the hotkey and say
-  "make it shorter" or "translate to Hebrew"; the AI's version replaces the selection, and the
-  original stays in History. Never sends Ctrl+C where it would stop a program (terminals, VS Code)
-- **App rules and Developer mode**: per-app overrides (cleanup, style, translation, Developer mode)
-  for the app you're typing into. Developer mode turns spoken symbols and case commands into code
-  ("open paren", "camel case get user name" → `getUserName`), drops the engine's capital and final
-  period on a single phrase, and keeps terminals to one line. On for code editors and terminals, everywhere,
-  or off
-- **Live preview** (optional): the overlay shows the words while you speak (cloud: Deepgram's
-  interim results; local: Whisper every 1.5 s, aborted the moment you stop)
-- **System tray** app — runs in the background, settings accessible from tray icon
-- **Auto-updates**: checked at launch and every 6 hours; install from the tray or Settings → About
-  (never mid-dictation), with "Updated to vX" and the notes after the restart
-- **Privacy**: API keys in Windows Credential Manager (macOS: the settings file until the app is
-  signed), models checked against pinned SHA-256s, no web fonts, a content security policy, and
-  About → "What leaves your computer" for the current settings. No account, no analytics
-- **Your languages, found**: Settings → Speech suggests the languages set up on the computer, and a
-  new install starts with them
-- **7 color palettes** and **6 overlay themes**
-- **Multilingual**: list the languages you speak, then per dictation use your main language, detect
-  the dominant one among yours (short or unclear clips use your keyboard layout's language when it's
-  one of yours, else the main one), or follow the keyboard layout of the app you're typing in (with a
-  notice when it falls back). Whisper finds one language per dictation; mid-sentence switching only
-  with Deepgram's multilingual model, for the languages it covers
-- **A Whisper model per language** (e.g. Hebrew Turbo for Hebrew), loaded on demand; at most two in
-  memory, within 40% of RAM; a model that can't load falls back to the main one
-- **Right-to-left and mixed-direction text** (Hebrew + English, numbers, punctuation) shown correctly
-  and pasted exactly as transcribed
+<table>
+<tr>
+<td width="50%" valign="top">
+<img src=".github/assets/recording.png" alt="Voki's Recording settings: the push-to-talk hotkey, hold or toggle mode, microphone and focus mode">
+<h3>Hold a key, talk, done</h3>
+Push-to-talk with any hotkey, held down or toggled. Voki pastes the text straight into the app you're in, or only copies it if you prefer. Switch anytime with <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd>.
+</td>
+<td width="50%" valign="top">
+<img src=".github/assets/speech.png" alt="Voki's Speech settings: the languages you speak, how each dictation picks its language, and on-device or cloud transcription">
+<h3>Private, and fast on your GPU</h3>
+Whisper runs on your own machine, accelerated by your graphics card (Vulkan on Windows, Metal on macOS). Pick a model from Base to Large v3 Turbo, or one made for a single language. Prefer the cloud? Deepgram Nova-3 is one switch away.
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<img src=".github/assets/ai.png" alt="Voki's AI settings: Light cleanup, translation into English, ready with OpenAI, and change selected text by voice">
+<h3>Clean text, in any language</h3>
+Optional AI cleanup fixes punctuation and drops the "um"s, or rewrites in a style you choose. Speak in one language and paste in another. Use your own OpenAI key, another service, or an AI running on your own computer (Ollama, LM Studio).
+</td>
+<td width="50%" valign="top">
+<img src=".github/assets/appearance.png" alt="Voki's Appearance settings: six overlay themes and a row of two-tone color swatches">
+<h3>Make it yours</h3>
+Choose how the recording overlay looks and give it one of seven two-tone colors, from Sakura Dusk to Royal Gold. Drag the overlay anywhere on screen.
+</td>
+</tr>
+</table>
 
-## Tech Stack
+## Six themes for the overlay
 
-| Layer | Technology |
-|-------|-----------|
-| Framework | Tauri 2.x |
-| Frontend | React 19, TypeScript, Tailwind CSS 4 |
-| State | Zustand 5 |
-| Backend | Rust |
-| Cloud STT | Deepgram WebSocket API (Nova-3) |
-| Local STT | whisper-rs (whisper.cpp bindings) |
-| Audio | WebAPI MediaRecorder / AudioWorklet (cloud), cpal (local) |
-| Tests | `cargo test --lib` (Rust), Vitest (`npm test`) |
-| Build | Vite 7 |
+<img src=".github/assets/themes.png" alt="The six overlay themes while someone talks: Equalizer, Live Wire, Awakened (glowing anime eyes), Manga Eye (a torn manga panel), Particle Globe and Ki Charge (an anime energy ball)" width="100%">
 
-## Prerequisites
+Every theme follows your voice as you talk. Equalizer is a live spectrum, Live Wire is a crackling bolt, and Awakened is a pair of glowing anime eyes. The last three replace the pill altogether: Manga Eye tears open a manga panel, Particle Globe is a sphere of light, and Ki Charge is an anime energy ball. They also show translating and copying in their own style.
 
-- [Node.js](https://nodejs.org/) (v18+)
-- [Rust](https://rustup.rs/) toolchain
-- [LLVM/Clang](https://releases.llvm.org/) (for whisper-rs bindgen)
-- [CMake](https://cmake.org/) (for whisper.cpp compilation)
+### And the rest
 
-### Windows Environment Setup
+- **Checked from the start.** The first run has you try a dictation and checks your hotkey, microphone, speech engine and pasting, with a fix for anything that doesn't work. Run it again anytime from Settings → About, along with a short tour.
+- **Your languages.** About 100 languages. List the ones you speak (Voki finds them on your computer), and it picks the one you're speaking or follows your keyboard. Right-to-left and mixed text come out exactly as said, and Hebrew has its own model, Hebrew Turbo by ivrit.ai.
+- **Never loses a word.** The first word isn't cut off, <kbd>Esc</kbd> cancels, and your clipboard is put back after pasting.
+- **History.** Your recent dictations, ready to copy again or retry with a bigger model. A hotkey pastes the last one again.
+- **Your words.** A dictionary for names and jargon, and replacements like "btw" → "by the way".
+- **Change selected text by voice.** Select text, hold a hotkey and say "make it shorter" or "translate to French".
+- **Made for each app.** Rules per app, and a Developer mode that turns "open paren" or "camel case user name" into code and keeps terminals to one line.
+- **Ready when you are.** The model warms up in the background, so even the first dictation is quick.
+- **Focus mode.** Lowers your other audio while you record.
+- **Light on your computer.** A small native app that lives in the tray and stays out of the way.
+- **Updates itself.** Voki checks every few hours (or only when you ask); install from the tray when it suits you, or next time Voki starts.
+
+## Download
+
+Get the latest version from the [releases page](https://github.com/peota/voki-releases/releases/latest).
+
+| Platform              | File                         |
+| --------------------- | ---------------------------- |
+| Windows               | `Voki_x.y.z_x64-setup.exe`   |
+| macOS (Apple Silicon), beta | `Voki_x.y.z_aarch64.dmg` |
+| macOS (Intel), beta   | `Voki_x.y.z_x64.dmg`         |
+
+Windows users can also install it with [winget](https://learn.microsoft.com/windows/package-manager/) once it's listed: `winget install Peota.Voki`.
+
+<details>
+<summary><b>First launch: the builds aren't code-signed yet</b></summary>
+<br>
+
+- **Windows:** SmartScreen may warn about an unknown publisher. Click **More info → Run anyway**.
+- **macOS:** right-click Voki and choose **Open**. On macOS 15 and later, try to open it once, then go to **System Settings → Privacy & Security** and click **Open Anyway**. Or run:
+  ```sh
+  xattr -dr com.apple.quarantine /Applications/Voki.app
+  ```
+
+</details>
+
+## Getting started
+
+1. Install Voki. The welcome screen opens.
+2. Check your languages (Voki starts with the ones on your computer) and pick a speech engine: on this device (free, offline; Voki downloads a model chosen for your main language) or cloud (Deepgram, needs an API key).
+3. Try a dictation right there: hold your hotkey (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Space</kbd> by default), talk, and let go. Voki checks that everything works, then offers a short tour.
+4. From then on, click into any text box, hold your hotkey and talk. Press <kbd>Esc</kbd> to cancel.
+
+Voki lives in the tray; open Settings from there.
+
+## Privacy
+
+Your voice is transcribed on your computer, and nothing leaves it unless you turn on the cloud engine or an AI service. No account, no analytics. Details in [PRIVACY.md](PRIVACY.md), and in the app under **Settings → About**.
+
+## FAQ
+
+<details>
+<summary><b>Is it really free?</b></summary>
+<br>
+Yes: no account, no subscription, no limits. Optional cloud services (Deepgram, OpenAI) use your own keys and bill you directly.
+</details>
+
+<details>
+<summary><b>Why does Windows or macOS warn me when I install it?</b></summary>
+<br>
+The installers aren't code-signed yet, so the system doesn't know the publisher. Updates are verified with Voki's own signature. See "First launch" under <a href="#download">Download</a>.
+</details>
+
+<details>
+<summary><b>Does it need a graphics card?</b></summary>
+<br>
+No. A GPU makes it much faster (Vulkan on Windows, Metal on Mac); without one Voki uses the CPU. On CPU, pick the Base or Small model.
+</details>
+
+<details>
+<summary><b>Which apps does it work in?</b></summary>
+<br>
+Any app with a text field. Apps running as administrator only accept the paste if Voki runs as administrator too; otherwise the text stays on your clipboard.
+</details>
+
+<details>
+<summary><b>Where are my files, and how do I remove Voki?</b></summary>
+<br>
+Settings, history and models are in <code>%LOCALAPPDATA%\com.sahar.voki</code> and <code>%APPDATA%\com.sahar.voki</code> on Windows (<code>~/Library/Application Support/com.sahar.voki</code> on Mac). Uninstall from Windows Settings → Apps, and delete those folders to remove everything.
+</details>
+
+## Feedback
+
+Found a bug or have an idea? [Open an issue](https://github.com/peota/voki/issues/new). In Voki, **Settings → About → Copy version info** copies what helps.
+
+If Voki saves you some typing, a ⭐ helps other people find it. To hear about new versions, choose **Watch → Custom → Releases**.
+
+## Build from source
+
+Voki is a [Tauri 2](https://tauri.app) app: Rust (whisper.cpp through whisper-rs) with a React and TypeScript interface.
+
+You need:
+
+- [Node.js](https://nodejs.org/) 18 or later and the [Rust](https://rustup.rs/) toolchain
+- [LLVM/Clang](https://releases.llvm.org/) and [CMake](https://cmake.org/), to build whisper.cpp
+- On Windows, the [Vulkan SDK](https://vulkan.lunarg.com/) for GPU speed-up
+
+On Windows:
 
 ```bash
-# Install Rust
-winget install Rustlang.Rustup
-
-# Install LLVM and CMake
-winget install LLVM.LLVM
-winget install Kitware.CMake
-
-# Set LLVM path (add to your shell profile)
-export LIBCLANG_PATH="C:/Program Files/LLVM/bin"
+winget install Rustlang.Rustup LLVM.LLVM Kitware.CMake KhronosGroup.VulkanSDK
+export LIBCLANG_PATH="C:/Program Files/LLVM/bin"   # add to your shell profile
 ```
 
-## Getting Started
+Then:
 
 ```bash
-# Install frontend dependencies
 npm install
-
-# Run in development mode (starts Vite + Tauri)
-npm run tauri dev
-
-# Build for production
-npm run tauri build
+npm run tauri dev      # run it
+npm run tauri build    # build an installer (lands in .t/release/bundle/)
 ```
 
-## Architecture
+`http://localhost:1420/preview.html` (while `npm run tauri dev` runs) shows the Settings window in a normal browser with the backend mocked, which is the quickest way to work on the interface. Tests: `npm test` and `cd src-tauri && cargo test --lib`.
 
-Voki uses a **two-window architecture**:
-
-```
-System Tray
-├── Settings Window (main)     — hidden by default, opened from tray
-│   ├── Recording tab (hotkey, mic, pre-buffer)
-│   ├── Speech tab (engine, API key / Whisper model, language)
-│   ├── General tab (theme, auto-paste, auto-start)
-│   └── About tab (version, updates)
-│
-└── Overlay Window (overlay)   — transparent, always-on-top pill
-    ├── Recording indicator (timer optional)
-    └── "Copied" confirmation
-```
-
-### Recording Flow
-
-```
-Hotkey pressed → dictation.rs (Rust) → local engine: recording starts right here
-    │                                 → recording-start event → overlay appears
-    │  (hold: release key · toggle: press again · Esc: cancel, nothing pasted)
-    ▼
-recording-stop → STT finishes → replacements → AI cleanup + translation (one request, optional)
-    → dictation_finished → history_add
-    → insert_text (paste + clipboard restore)
-```
-
-### Project Structure
-
-```
-src/                          # React frontend
-├── components/
-│   ├── overlay/              # Recording overlay (pill indicator, themes)
-│   └── settings/             # Settings UI (tabbed layout, reusable form components)
-├── hooks/                    # useSettings, useSpeechToText, useDeepgram, useAudioCapture, useUpdater
-├── stores/appStore.ts        # Zustand store (recording state + settings)
-├── lib/                      # Logger, Deepgram connection, PCM capture, mic choice, dictation session,
-│                             # pipeline (replacements → AI), AI prompts + guard (enhance.ts),
-│                             # vocabulary, history helpers
-└── App.tsx                   # Window label router
-
-src-tauri/                    # Rust backend
-├── src/
-│   ├── lib.rs                # App setup, plugin registration, window events
-│   ├── commands.rs           # Tauri commands
-│   ├── dictation.rs          # Dictation state machine (hotkey, Escape, watchdog)
-│   ├── audio.rs              # Mic choice, local recorder thread, pre-capture buffer
-│   ├── paste.rs              # insert_text: paste + clipboard restore policy
-│   ├── paste_win.rs          # Windows clipboard (delayed rendering detects the paste)
-│   ├── paste_mac.rs          # macOS pasteboard + Accessibility check
-│   ├── history.rs            # Dictation history (history.json), retention, retry audio cache
-│   ├── hotkey.rs             # Global shortcuts (dictation, auto-paste toggle, paste-last, paste-original, transform)
-│   ├── apps.rs               # The app being typed into (Windows process, macOS frontmost app)
-│   ├── selection.rs          # Copies the selected text (transform hotkey) and puts the clipboard back
-│   ├── llm.rs                # Requests to the OpenAI-compatible AI provider (cleanup, translation)
-│   ├── tray.rs               # System tray menu
-│   ├── whisper.rs            # Local STT models + whisper-rs inference
-│   └── gate.rs               # Version gate + update download/install
-├── tauri.conf.json           # Window definitions, build config
-└── capabilities/default.json # Permission declarations
-```
-
-## Configuration
-
-All settings are persisted to disk via Tauri's plugin-store (`settings.json`) and sync across windows.
-
-| Setting | Default | Description |
-|---------|---------|-------------|
-| Hotkey | `Ctrl+Shift+Space` | Global push-to-talk shortcut |
-| Hotkey Mode | Hold | Hold-to-talk or toggle on/off |
-| STT Engine | Local | Cloud (Deepgram) or Local (Whisper) |
-| Whisper Model | Small | Base, Small, Large v3 Turbo, Medium, or Hebrew Turbo |
-| My languages | English | Languages you dictate in; the first is the main one |
-| Choose the language | Always main | Always main, Detect (among my languages), or Keyboard layout |
-| Model per language | Main model | A Whisper model for each of my languages |
-| Pre-capture | Off | Keep the mic open between dictations to catch the first word (both engines) |
-| Microphone | System default | Input device, by native id; falls back to the default with a notice |
-| Color | Lunar | Color palette for the UI and overlay |
-| Auto-paste | Off | Paste into the focused app after transcription |
-| Keep my clipboard | On | After auto-paste, put back what was on the clipboard |
-| Auto-start | Off | Launch with Windows |
-| Vocabulary | Empty | Words the engines should spell your way (Dictionary tab) |
-| Replacements | Empty | Phrases rewritten before translation (Dictionary tab) |
-| Keep history for | 7 days | Never (this session only), 24 hours, 7 days, 30 days, Forever |
-| Paste last dictation | None | Optional hotkey that pastes the last dictation again |
-| Paste original of last dictation | None | Optional hotkey that pastes the last dictation before AI |
-| AI cleanup | Literal | Literal (no AI), Light, or Rewrite (AI tab) |
-| Translate | Off | Translate each dictation, in the same AI request as the cleanup |
-| Writing style | None | Tone for Rewrite and translation, or custom instructions |
-| Change selected text | None | Optional hotkey: speak an instruction for the selected text |
-| Developer mode | Off | Spoken symbols and case commands, no automatic capital/period (Apps tab) |
-| Rules for apps | None | Per-app cleanup, style, translation, Developer mode (Apps tab) |
-| Show words while you speak | Off | Live preview in the overlay (Appearance) |
-| AI provider | OpenAI | OpenAI, Ollama, LM Studio, or any OpenAI-compatible server (address, model, key) |
-
-## Logging
-
-Controlled via `VITE_LOG_LEVEL` environment variable:
-
-```bash
-# Show all logs during development (default in dev mode)
-VITE_LOG_LEVEL=debug cargo tauri dev
-
-# Only warnings and errors (default in production)
-VITE_LOG_LEVEL=warn cargo tauri dev
-
-# Silence all logs
-VITE_LOG_LEVEL=silent cargo tauri dev
-```
+[CONTRIBUTING.md](CONTRIBUTING.md) explains how to send a change, and [CLAUDE.md](CLAUDE.md) describes the architecture in detail.
 
 ## License
 
-Voki is free software: you can redistribute it and/or modify it under the terms of the [GNU General Public License v3](LICENSE) or (at your option) any later version. Third-party components keep their own licenses (whisper.cpp MIT, Vulkan loader Apache 2.0, Poppins and Yuji Boku OFL 1.1). Speech models are downloaded from their authors under their own licenses.
+Voki is free software under the [GNU General Public License v3](LICENSE) or (at your option) any later version. Third-party components keep their own licenses (whisper.cpp MIT, Vulkan loader Apache 2.0, Poppins and Yuji Boku OFL 1.1), and speech models are downloaded from their authors under their own licenses.
 
-Official builds are signed with Voki's update key, which isn't part of this repository: builds you make yourself install and run, but can't be updated through Voki's updater.
+Official releases are signed with Voki's update key, which isn't in this repository: builds you make yourself run normally but can't be updated through Voki's updater.
