@@ -20,7 +20,7 @@ Windows · macOS (beta) &nbsp;|&nbsp; [Features](#features) · [Download](#downl
 
 <br>
 
-<img src=".github/assets/tour.gif" alt="Voki in three apps. In a code editor&#39;s AI chat panel, a chat and an email, Voki&#39;s recording pill listens while someone speaks, then the sentence appears in the app&#39;s text field and the pill shows Pasted: Why does this return NaN when the list is empty? Running late, start without me. Thanks, I&#39;ll review it tonight. Ends on Voki: Type with your voice." width="100%">
+<img src=".github/assets/tour.gif" alt="Voki in four apps. In a code editor&#39;s AI chat panel, a chat and an email, Voki&#39;s recording pill listens while someone speaks, then the sentence appears in the app&#39;s text field and the pill shows Pasted: Why does this return NaN when the list is empty? Running late, start without me. Thanks, I&#39;ll review it tonight. Then a reply to a Spanish message: the pill says Translating, and the reply appears in Spanish: ¡Claro! Yo llevo el postre. Ends on Voki: Type with your voice." width="100%">
 
 </div>
 
@@ -34,7 +34,8 @@ Windows · macOS (beta) &nbsp;|&nbsp; [Features](#features) · [Download](#downl
 
 - **Private by default.** Whisper runs on your machine, on your graphics card or CPU, and works offline. No account, no analytics. A cloud engine (Deepgram) is there if you want it.
 - **Your languages.** About 100 of them. Voki picks the one you're speaking or follows your keyboard, and right-to-left or mixed text comes out exactly as said. Hebrew has its own model, Hebrew Turbo by ivrit.ai.
-- **Clean text.** Optional AI cleanup drops the "um"s and fixes punctuation, or rewrites and translates. Use OpenAI, another service, or an AI that runs on your computer (Ollama, LM Studio).
+- **Clean text.** Optional AI cleanup drops the "um"s and fixes punctuation, or rewrites in the style you pick. Use OpenAI, another service, or an AI that runs on your computer (Ollama, LM Studio).
+- **Speak one language, type another.** Talk in your own language and Voki types it in the language you choose, through the same AI.
 - **Change selected text by voice.** Select text, hold a hotkey and say "make it shorter" or "translate to French".
 - **Your words.** A dictionary for names and jargon, and replacements like "btw" → "by the way".
 - **Made for each app.** Rules per app, and a Developer mode that turns "open paren" into `(`.
